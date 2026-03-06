@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <title>My To Do List</title>
+  <style>
+    /* 更靚嘅設計 */
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f2f5; padding: 40px; }
+    .container { max-width: 500px; background: white; margin: auto; padding: 25px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+    
+    h1 { color: #128c7e; text-align: center; }
+    
+    textarea { width: 100%; height: 100px; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; box-sizing: border-box; resize: none; margin-bottom: 10px; }
+    
+    button { width: 20%; background-color: #25d366; color: white; border: none; padding: 12px; border-radius: 8px; cursor: pointer; font-weight: bold; transition: background 0.3s; }
+    button:hover { background-color: #128c7e; }
+
+    /* 任務項目設計 */
+    .todo-item { display: flex; justify-content: space-between; align-items: center; padding: 10px; border-bottom: 1px solid #f0f0f0; }
+    .delete-btn { background-color: #ff4d4d; color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; font-size: 12px; }
+</style>
+</head>
+<body>
+<body>
+    <div class="container">
+        <h1>Today To-Do List</h1>
+
+        <div style="margin-bottom: 20px;">
+            <textarea id="whatsappInput" rows="4" style="width: 100%;" placeholder="喺呢度貼上你嘅 WhatsApp 訊息..."></textarea>
+            <button onclick="processText()" style="width: 100%; margin-top: 10px; background-color: #25D366; color: white; border: none; padding: 10px; cursor: pointer;">整理成任務</button>
+        </div>
+
+        <div id="todoList">
+            </div>
+    </div>
+
+<script>
+    function processText() {
+        const input = document.getElementById('whatsappInput').value;
+        const listContainer = document.getElementById('todoList');
+        const lines = input.split('\n');
+        
+        listContainer.innerHTML = ''; 
+        
+        lines.forEach(line => {
+            if(line.trim() !== '') {
+                const div = document.createElement('div');
+                div.className = 'todo-item';
+                
+                // 加入刪除功能嘅 HTML
+                div.innerHTML = `
+                    <span>✅ ${line}</span>
+                    <button class="delete-btn" onclick="this.parentElement.remove()">刪除</button>
+                `;
+                listContainer.appendChild(div);
+            }
+        });
+        document.getElementById('whatsappInput').value = ''; // 清空輸入框
+    }
+</script>
+</body>
+</body>
+</html>
